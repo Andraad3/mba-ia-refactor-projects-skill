@@ -4,7 +4,7 @@ O objetivo é provar, comparando antes e depois, que a refatoração não quebro
 
 ## 1. Baseline (antes de editar)
 
-1. Copie o projeto original para um diretório temporário fora do repositório, sem bancos locais nem dependências.
+1. Crie um diretório temporário novo e exclusivo desta execução com `mktemp -d` (ou equivalente) e copie para ele o projeto original, sem bancos locais nem dependências. Não reutilize pastas com nome fixo (`orig/`, `baseline/`): outra execução pode estar usando o mesmo local.
 2. Instale as dependências em ambiente isolado, também fora do projeto (venv temporário, `npm ci` na cópia). Nunca instale no sistema. Se a ferramenta padrão não estiver disponível, tente uma equivalente (ex.: `uv` no lugar de `venv`).
 3. Confira se a porta está livre. Não encerre processos que você não iniciou; use outra porta se for preciso.
 4. Rode o seed, se houver, e suba com o comando documentado.
