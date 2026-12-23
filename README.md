@@ -26,7 +26,7 @@ Os itens marcados com 🔬 foram reproduzidos com a aplicação original no ar. 
 
 ### Projeto 1: code-smells-project (Python/Flask, e-commerce)
 
-**Primeira impressão:** os nomes `controllers.py` e `models.py` sugerem MVC, mas são só gavetas. `models.py` tem SQL, serialização, regra de estoque e cálculo de desconto de todos os domínios. O pior, porém, é a segurança: dá para virar admin de quatro formas diferentes, sem nenhuma ferramenta.
+**Primeira impressão:** os nomes `controllers.py` e `models.py` sugerem MVC, mas são só gavetas. `models.py` tem SQL, serialização, regra de estoque e cálculo de desconto de todos os domínios. O pior, porém, é a segurança: dá para virar admin de três formas (injeção no login, lendo a senha pela API ou via `/admin/query`), sem nenhuma ferramenta especial.
 
 #### O que eu corrigiria primeiro
 
