@@ -1,0 +1,17 @@
+== ecommerce-api-legacy: original (6d1ce62) x refatorado ==
+ = GET    /api/admin/financial-report                   200 -> 200
+ = POST   /api/checkout                                 200 -> 200
+ = POST   /api/checkout                                 200 -> 200
+ = POST   /api/checkout                                 400 -> 400
+ = POST   /api/checkout                                 200 -> 200
+ = POST   /api/checkout                                 400 -> 400
+ = POST   /api/checkout                                 404 -> 404
+ = GET    /api/admin/financial-report                   200 -> 200
+ = DELETE /api/users/1                                  200 -> 200
+ = GET    /api/admin/financial-report                   200 -> 200
+ ~ POST   /api/checkout                                 SEM RESPOSTA -> 400
+      intencional: cartão numérico lançava TypeError dentro de callback e derrubava o processo
+      status SEM RESPOSTA -> 400
+      corpo: "RemoteDisconnected" -> "Bad Request"
+
+11 requisições | 10 idênticas | 1 mudanças intencionais | 0 inesperadas

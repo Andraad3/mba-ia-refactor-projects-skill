@@ -1,0 +1,65 @@
+== task-manager-api: original (6d1ce62) x refatorado ==
+ = GET    /                                             200 -> 200
+ = GET    /health                                       200 -> 200
+ = GET    /tasks                                        200 -> 200
+ = GET    /tasks/1                                      200 -> 200
+ = GET    /tasks/999                                    404 -> 404
+ = GET    /tasks/search?q=bug                           200 -> 200
+ = GET    /tasks/search?status=done&priority=2          200 -> 200
+ = GET    /tasks/search?user_id=1                       200 -> 200
+ ~ GET    /tasks/search?priority=abc                    500 -> 400
+      intencional: entrada inválida/especial causava 500 (ou erro) no original
+      status 500 -> 400
+      corpo: "<html>" -> {"error": "Prioridade inválida"}
+ = GET    /tasks/stats                                  200 -> 200
+ = POST   /tasks                                        201 -> 201
+ = POST   /tasks                                        400 -> 400
+ = POST   /tasks                                        400 -> 400
+ = POST   /tasks                                        400 -> 400
+ = POST   /tasks                                        400 -> 400
+ ~ POST   /tasks                                        500 -> 400
+      intencional: entrada inválida/especial causava 500 (ou erro) no original
+      status 500 -> 400
+      corpo: "<html>" -> {"error": "Prioridade inválida"}
+ = POST   /tasks                                        404 -> 404
+ = POST   /tasks                                        400 -> 400
+ = PUT    /tasks/2                                      200 -> 200
+ = PUT    /tasks/2                                      400 -> 400
+ = PUT    /tasks/999                                    404 -> 404
+ = DELETE /tasks/3                                      200 -> 200
+ = DELETE /tasks/3                                      404 -> 404
+ = GET    /users                                        200 -> 200
+ ~ GET    /users/1                                      200 -> 200
+      intencional: senha/hash deixa de ser exposto na resposta
+      .password removido
+ = GET    /users/999                                    404 -> 404
+ = GET    /users/1/tasks                                200 -> 200
+ ~ POST   /users                                        201 -> 201
+      intencional: senha/hash deixa de ser exposto na resposta
+      .password removido
+ = POST   /users                                        409 -> 409
+ = POST   /users                                        400 -> 400
+ = POST   /users                                        400 -> 400
+ ~ PUT    /users/4                                      200 -> 200
+      intencional: senha/hash deixa de ser exposto na resposta
+      .password removido
+ ~ POST   /login                                        200 -> 200
+      intencional: senha fora da resposta e token previsível substituído por token assinado
+      .token: "fake-jwt-token-1" -> "eyJ1c2VyX2lkIjoxfQ.aysefg.RWxsxBGq8GKvncTlTmM-s8HuTzo"
+      .user.password removido
+ = POST   /login                                        401 -> 401
+ = POST   /login                                        400 -> 400
+ = GET    /reports/summary                              200 -> 200
+ = GET    /reports/user/1                               200 -> 200
+ = GET    /reports/user/999                             404 -> 404
+ = GET    /categories                                   200 -> 200
+ = POST   /categories                                   201 -> 201
+ = POST   /categories                                   400 -> 400
+ = PUT    /categories/1                                 200 -> 200
+ = PUT    /categories/999                               404 -> 404
+ = DELETE /categories/4                                 200 -> 200
+ = DELETE /users/2                                      200 -> 200
+ = GET    /tasks                                        200 -> 200
+ = GET    /reports/summary                              200 -> 200
+
+47 requisições | 41 idênticas | 6 mudanças intencionais | 0 inesperadas

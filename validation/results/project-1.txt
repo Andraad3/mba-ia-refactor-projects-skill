@@ -1,0 +1,87 @@
+== code-smells-project: original (6d1ce62) x refatorado ==
+ = GET    /                                             200 -> 200
+ ~ GET    /health                                       200 -> 200
+      intencional: secret_key, debug e db_path deixam de ser expostos
+      .ambiente: "producao" -> "desenvolvimento"
+      .db_path removido
+      .debug removido
+      .secret_key removido
+ = GET    /produtos                                     200 -> 200
+ = GET    /produtos/1                                   200 -> 200
+ = GET    /produtos/999                                 404 -> 404
+ = GET    /produtos/busca?q=Gamer                       200 -> 200
+ = GET    /produtos/busca?categoria=moveis              200 -> 200
+ = GET    /produtos/busca?preco_min=100&preco_max=500   200 -> 200
+ ~ GET    /produtos/busca?preco_min=abc                 500 -> 400
+      intencional: entrada inválida/especial causava 500 (ou erro) no original
+      status 500 -> 400
+      .erro: "could not convert string to float: 'abc'" -> "preco_min deve ser um número"
+ = GET    /produtos/busca?q=27''                        200 -> 200
+ = POST   /produtos                                     201 -> 201
+ ~ POST   /produtos                                     500 -> 201
+      intencional: aspas quebravam o SQL concatenado
+      status 500 -> 201
+      .dados adicionado
+      .erro removido
+      .mensagem adicionado
+      .sucesso adicionado
+ = POST   /produtos                                     400 -> 400
+ = POST   /produtos                                     400 -> 400
+ = POST   /produtos                                     400 -> 400
+ = PUT    /produtos/2                                   200 -> 200
+ = PUT    /produtos/999                                 404 -> 404
+ = GET    /produtos/2                                   200 -> 200
+ = DELETE /produtos/3                                   200 -> 200
+ = DELETE /produtos/3                                   404 -> 404
+ ~ GET    /usuarios                                     200 -> 200
+      intencional: senha/hash deixa de ser exposto na resposta
+      .dados[0].senha removido
+      .dados[1].senha removido
+      .dados[2].senha removido
+ ~ GET    /usuarios/1                                   200 -> 200
+      intencional: senha/hash deixa de ser exposto na resposta
+      .dados.senha removido
+ = GET    /usuarios/999                                 404 -> 404
+ = POST   /usuarios                                     201 -> 201
+ = POST   /usuarios                                     400 -> 400
+ = POST   /login                                        200 -> 200
+ = POST   /login                                        200 -> 200
+ = POST   /login                                        401 -> 401
+ ~ POST   /login                                        200 -> 401
+      intencional: bypass de login por SQL Injection fechado
+      status 200 -> 401
+      .dados removido
+      .erro adicionado
+      .mensagem removido
+      .sucesso: true -> false
+ = POST   /login                                        400 -> 400
+ = POST   /pedidos                                      201 -> 201
+ = POST   /pedidos                                      400 -> 400
+ = POST   /pedidos                                      400 -> 400
+ = POST   /pedidos                                      400 -> 400
+ = GET    /pedidos                                      200 -> 200
+ = GET    /pedidos/usuario/2                            200 -> 200
+ = GET    /pedidos/usuario/99                           200 -> 200
+ = PUT    /pedidos/1/status                             200 -> 200
+ = PUT    /pedidos/1/status                             400 -> 400
+ = GET    /relatorios/vendas                            200 -> 200
+ = GET    /produtos/1                                   200 -> 200
+ ~ POST   /admin/query                                  200 -> 403
+      intencional: exige X-Admin-Token
+      status 200 -> 403
+      .dados removido
+      .erro adicionado
+      .sucesso removido
+ ~ POST   /admin/query                                  200 -> 200
+      intencional: conta 1 produto a mais: o "Copo d'água", que o original não conseguia criar
+      .dados[0].n: 10 -> 11
+ ~ POST   /admin/reset-db                               200 -> 403
+      intencional: exige X-Admin-Token
+      status 200 -> 403
+      .erro adicionado
+      .mensagem removido
+      .sucesso removido
+ = POST   /admin/reset-db                               200 -> 200
+ = GET    /produtos                                     200 -> 200
+
+46 requisições | 37 idênticas | 9 mudanças intencionais | 0 inesperadas
